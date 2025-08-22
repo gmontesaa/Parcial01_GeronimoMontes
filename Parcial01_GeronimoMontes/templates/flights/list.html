@@ -1,0 +1,14 @@
+<h2>Lista de Vuelos</h2>
+<table border="1">
+  <tr><th>ID</th><th>Nombre</th><th>Tipo</th><th>Precio</th></tr>
+  {% for f in flights %}
+    <tr>
+      <td>{{ f.id }}</td>
+      <td>{% if f.type == 'Internacional' %}<b>{{ f.name }}</b>{% else %}{{ f.name }}{% endif %}</td>
+      <td>{{ f.type }}</td>
+      <td style="color:{% if f.type == 'Nacional' %}blue{% endif %};">{{ f.price }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">Sin datos</td></tr>
+  {% endfor %}
+</table>
